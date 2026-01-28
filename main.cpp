@@ -1,3 +1,4 @@
+// Week 1: Appliance class implementation
 #include <iostream>
 #include <vector>
 #include <string>
