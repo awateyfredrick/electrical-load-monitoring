@@ -23,7 +23,7 @@ public:
              << ", Hours: " << hours << "h" << endl;
     }
 };
-
+// Week 1: Added register and view appliance functionality
 vector<Appliance> appliances;
 
 void registerAppliance() {
