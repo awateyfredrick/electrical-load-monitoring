@@ -1,4 +1,5 @@
 // Week 1: Appliance class implementation
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -17,12 +18,20 @@ public:
         hours = h;
     }
 
+    // Week 2: Energy calculation method
+    double calculateEnergy() {
+        return (power * hours) / 1000;
+    }
+
     void display() {
         cout << "Name: " << name
              << ", Power: " << power << "W"
-             << ", Hours: " << hours << "h" << endl;
+             << ", Hours: " << hours << "h"
+             << ", Energy: " << calculateEnergy() << " kWh"
+             << endl;
     }
 };
+
 // Week 1: Added register and view appliance functionality
 vector<Appliance> appliances;
 
