@@ -1,10 +1,12 @@
 // Week 1: Appliance class implementation
-
 #include <iostream>
 #include <vector>
 #include <string>
 
 using namespace std;
+
+
+// Appliance Class
 
 class Appliance {
 public:
@@ -12,6 +14,7 @@ public:
     double power;
     double hours;
 
+    // Constructor
     Appliance(string n, double p, double h) {
         name = n;
         power = p;
@@ -20,20 +23,26 @@ public:
 
     // Week 2: Energy calculation method
     double calculateEnergy() {
-        return (power * hours) / 1000;
+        return (power * hours) / 1000;  // energy in kWh
     }
 
+    // Week 2: Display energy consumption
     void display() {
         cout << "Name: " << name
              << ", Power: " << power << "W"
              << ", Hours: " << hours << "h"
-             << ", Energy: " << calculateEnergy() << " kWh"
+             << ", Energy: " << calculateEnergy() << " kWh"  // Week 2
              << endl;
     }
 };
 
-// Week 1: Added register and view appliance functionality
+
+// Global appliances list
+
 vector<Appliance> appliances;
+
+
+// Week 1: Register Appliance
 
 void registerAppliance() {
     string name;
@@ -52,12 +61,29 @@ void registerAppliance() {
     cout << "Appliance registered successfully.\n";
 }
 
+
+// Week 1: View Appliances
+
 void viewAppliances() {
     cout << "\nAll Appliances:\n";
     for (int i = 0; i < appliances.size(); i++) {
         appliances[i].display();
     }
 }
+
+
+// Week 2: Total Energy Calculation
+
+double totalEnergy() {
+    double sum = 0;
+    for (int i = 0; i < appliances.size(); i++) {
+        sum += appliances[i].calculateEnergy();
+    }
+    return sum;
+}
+
+
+// Main Program
 
 int main() {
     int choice;
@@ -76,6 +102,7 @@ int main() {
                 break;
             case 2:
                 viewAppliances();
+                cout << "Total Energy Consumption: " << totalEnergy() << " kWh" << endl;  // Week 2
                 break;
             case 0:
                 cout << "Exiting...\n";
