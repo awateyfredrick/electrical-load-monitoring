@@ -1,7 +1,8 @@
-// Week 1 & 2: Appliance class + energy calculation
+// Weeks 1-4: Appliance Management + Energy & Billing + File Storage
 #include <iostream>
 #include <vector>
 #include <string>
+#include <fstream>  // For file handling
 
 using namespace std;
 
@@ -19,12 +20,12 @@ public:
         hours = h;
     }
 
-    // Week 2: Energy calculation method
+    // Week 2: Energy calculation
     double calculateEnergy() {
-        return (power * hours) / 1000;  // kWh
+        return (power * hours) / 1000; // kWh
     }
 
-    // Display appliance info with energy
+    // Display appliance info
     void display() {
         cout << "Name: " << name
              << ", Power: " << power << "W"
@@ -37,17 +38,14 @@ public:
 // Global appliance list
 vector<Appliance> appliances;
 
-// Week 1: Register Appliance
+// Week 1: Register appliance
 void registerAppliance() {
     string name;
     double power, hours;
-
     cout << "Enter appliance name: ";
     cin >> name;
-
     cout << "Enter power (Watts): ";
     cin >> power;
-
     cout << "Enter daily usage hours: ";
     cin >> hours;
 
@@ -55,7 +53,7 @@ void registerAppliance() {
     cout << "Appliance registered successfully.\n";
 }
 
-// Week 1: View Appliances
+// Week 1: View appliances
 void viewAppliances() {
     cout << "\nAll Appliances:\n";
     for (int i = 0; i < appliances.size(); i++) {
@@ -63,7 +61,7 @@ void viewAppliances() {
     }
 }
 
-// Week 2: Total Energy
+// Week 2: Total energy
 double totalEnergy() {
     double sum = 0;
     for (int i = 0; i < appliances.size(); i++) {
@@ -72,7 +70,7 @@ double totalEnergy() {
     return sum;
 }
 
-// Week 3: Billing Calculation
+// Week 3: Billing calculation
 double calculateCost(double tariff) {
     return totalEnergy() * tariff;
 }
@@ -87,10 +85,53 @@ void displayBilling(double tariff) {
     cout << "Total Energy: " << totalEnergy() << " kWh" << endl;
     cout << "Tariff per kWh: $" << tariff << endl;
     cout << "Total Cost: $" << calculateCost(tariff) << endl;
+
+    // Week 4: Save billing summary
+    ofstream billingFile("billing_summary.txt");
+    if (billingFile.is_open()) {
+        billingFile << "Electricity Billing Summary\n";
+        billingFile << "---------------------------\n";
+        for (int i = 0; i < appliances.size(); i++) {
+            billingFile << appliances[i].name
+                        << ": " << appliances[i].calculateEnergy() << " kWh" << endl;
+        }
+        billingFile << "Total Energy: " << totalEnergy() << " kWh" << endl;
+        billingFile << "Tariff per kWh: $" << tariff << endl;
+        billingFile << "Total Cost: $" << calculateCost(tariff) << endl;
+        billingFile.close();
+    }
 }
 
-// Main Program
+// Week 4: Save appliances to file
+void saveAppliances() {
+    ofstream outFile("appliances.txt");
+    if (outFile.is_open()) {
+        for (int i = 0; i < appliances.size(); i++) {
+            outFile << appliances[i].name << " "
+                    << appliances[i].power << " "
+                    << appliances[i].hours << endl;
+        }
+        outFile.close();
+    }
+}
+
+// Week 4: Load appliances from file
+void loadAppliances() {
+    ifstream inFile("appliances.txt");
+    if (inFile.is_open()) {
+        string name;
+        double power, hours;
+        while (inFile >> name >> power >> hours) {
+            appliances.push_back(Appliance(name, power, hours));
+        }
+        inFile.close();
+    }
+}
+
+// Main program
 int main() {
+    loadAppliances(); // Week 4: load on start
+
     int choice;
     double tariff = 0;
 
@@ -106,6 +147,7 @@ int main() {
         switch(choice) {
             case 1:
                 registerAppliance();
+                saveAppliances(); // Week 4: save immediately
                 break;
             case 2:
                 viewAppliances();
@@ -118,6 +160,7 @@ int main() {
                 break;
             case 0:
                 cout << "Exiting...\n";
+                saveAppliances(); // Week 4: save on exit
                 break;
             default:
                 cout << "Invalid choice.\n";
